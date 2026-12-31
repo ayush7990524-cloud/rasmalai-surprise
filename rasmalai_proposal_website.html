@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6ca">
+<title>A Special Thing For My Favourite Person 🎀</title>
+<style>
+:root{--pink:#ff6f9f;--rose:#a83d68;--ink:#53243a;--cream:#fff8fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff8 0 2px,transparent 3px),linear-gradient(145deg,#ffd8e5,#f8c6e4 45%,#ead8ff);background-size:120px 120px,170px 170px,auto;display:grid;place-items:center;padding:20px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#fff4 50%,transparent 65%);animation:glow 8s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
+.wrap{width:min(100%,560px);position:relative}
+.card{position:relative;background:#fffafdeF;border:1px solid #fff;border-radius:30px;padding:clamp(25px,6vw,42px) 25px;text-align:center;box-shadow:0 25px 80px #92385c2b;backdrop-filter:blur(12px);min-height:440px;display:flex;flex-direction:column;justify-content:space-between}
+.topline{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#bd6688}
+.ribbon{font-size:36px;margin:5px}
+.slide{display:none;animation:appear .7s ease both;align-content:center;flex:1;padding:20px 0}
+.slide.active{display:grid}
+@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.08;margin:13px 0;color:#9e3d67;font-weight:normal}
+h2{font-size:clamp(24px,6vw,34px);font-weight:normal;margin:12px 0;color:#a84470}
+p{font:16px/1.8 system-ui,sans-serif;color:#74445a;margin:10px auto;max-width:420px}
+.eyebrow{font:600 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d16b93}
+.heartline{font-size:25px;letter-spacing:9px;margin:12px 0}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:15px}
+button{border:0;border-radius:99px;padding:13px 21px;font:600 14px system-ui,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+.primary{color:white;background:linear-gradient(135deg,#ff77a3,#dc5d91);box-shadow:0 8px 22px #e66a982f}
+.secondary{color:#a84470;background:#fbe7ef}
+.dots{display:flex;justify-content:center;gap:7px;margin:16px 0 2px}
+.dot{width:6px;height:6px;border-radius:50%;background:#e9bfd0}
+.dot.on{background:#d75d8e;width:19px;border-radius:9px}
+.signature{font:11px system-ui,sans-serif;color:#b77a94;letter-spacing:.08em;margin-top:12px}
+#answer{min-height:28px;font:600 14px system-ui,sans-serif;color:#a84470}
+.note{font:12px/1.6 system-ui,sans-serif;color:#a4778c}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card">
+  <div>
+    <div class="topline">a little note, made with care</div>
+    <div class="ribbon">🎀 🌻 💗</div>
+  </div>
+  <section class="slide active">
+    <div class="eyebrow">for one very special person</div>
+    <h1>RASMALAI</h1>
+    <div class="heartline">✦ 🌷 ✦</div>
+    <p>I made this little corner of the internet just for you.</p>
+    <p>There’s something I’ve been wanting to tell you…</p>
+  </section>
+  <section class="slide">
+    <div class="eyebrow">chapter one</div>
+    <h2>Some people make the day brighter ✨</h2>
+    <p>You have a way of making little moments feel special. I appreciate your smile, your presence, and the happiness you bring just by being yourself.</p>
+    <div class="heartline">♡ ✧ ♡</div>
+  </section>
+  <section class="slide">
+    <div class="eyebrow">chapter two</div>
+    <h2>A small confession…</h2>
+    <p>I think you’re wonderful, and I’d really like to get to know you even better. So I made this instead of trying to fit everything into one message.</p>
+    <div class="heartline">🌸 💌 🌸</div>
+  </section>
+  <section class="slide">
+    <div class="eyebrow">the question</div>
+    <h1>Rasmalai,</h1>
+    <h2>Would you like to go on a date with me sometime? 💗</h2>
+    <p class="note">No pressure at all. Whatever your answer is, I’ll respect it and I’m glad you took a moment to read this.</p>
+    <div class="actions">
+      <button class="primary" onclick="respond('That sounds lovely! 😊')">Yes, I’d like that</button>
+      <button class="secondary" onclick="respond('Thank you for being honest. No worries at all. 🌷')">I’d rather not</button>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <section class="slide">
+    <div class="eyebrow">whatever the answer</div>
+    <h1>Thank you, Rasmalai 🌻</h1>
+    <p>Thanks for being you and for reading my little surprise. I hope your day is as lovely as you are.</p>
+    <div class="heartline">🎀 💗 🧿</div>
+  </section>
+  <div>
+    <div class="actions">
+      <button class="secondary" id="back" onclick="move(-1)" style="display:none">← Back</button>
+      <button class="primary" id="next" onclick="move(1)">Open the note →</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="signature">A SPECIAL THING FOR MY FAVOURITE PERSON</div>
+  </div>
+</section>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let current=0;
+slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dot';dots.appendChild(d)});
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===current));document.getElementById('back').style.display=current?'inline-block':'none';const next=document.getElementById('next');next.style.display=current===slides.length-1?'none':'inline-block';next.textContent=current===0?'Open the note →':current===slides.length-2?'One last thing →':'Next →'}
+function move(n){current=Math.max(0,Math.min(slides.length-1,current+n));show()}
+function respond(message){document.getElementById('answer').textContent=message}
+show();
+</script>
+</body>
+</html>
